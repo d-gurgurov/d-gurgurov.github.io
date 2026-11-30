@@ -1,5 +1,13 @@
 [
   {
+    "title": "ASIDE: Architectural Sepration of Instructions and Data in Language Models",
+    "url": "https://arxiv.org/pdf/2503.10566",
+    "linkText": "A paper",
+    "description": "by Zverev et al. 2026, in which the authors propose a method to separate the data and intruction information on the token embedding level, applying an orthogonal rotation to the embeddings of data tokens. Fine-tuning models in this way makes the models more robust to prompt injections.",
+    "category": "research",
+    "date": "2026-11-30"
+  },
+  {
     "title": "Interpretable weight-space programming builds\ntransparent transformers and brain encoding models",
     "url": "https://arxiv.org/pdf/2611.18114",
     "linkText": "A paper",
