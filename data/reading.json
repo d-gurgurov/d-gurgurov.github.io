@@ -1,5 +1,13 @@
 [
   {
+    "title": "A Universal Approach for Robust, Efficient and Adaptable Sentence Segmentation",
+    "url": "https://aclanthology.org/2024.emnlp-main.665.pdf",
+    "linkText": "A paper",
+    "description": "by Frohmann et al. 2024, in which they introduce a multilingual neural sentence segmentation model that is robust to missing punctuation, adaptable to new domans and very efficient.",
+    "category": "research",
+    "date": "2026-12-01"
+  },
+  {
     "title": "ASIDE: Architectural Sepration of Instructions and Data in Language Models",
     "url": "https://arxiv.org/pdf/2503.10566",
     "linkText": "A paper",
