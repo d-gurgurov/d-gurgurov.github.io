@@ -1,5 +1,13 @@
 [
   {
+    "title": "What happens when people stop using AI?",
+    "url": "https://salt-nlp.github.io/ai-deactivation/",
+    "linkText": "A paper",
+    "description": "by Zhao et al. 2026, in which they study what happens to people when they stop using LLMs. They find that participants report feeling less lonely and more social after a two-week break. What is more, those who have used ChatGPT for longer had bigger drops in loneliness, with the daily usage time not making any difference. Another two weeks after taking this break, the participants reported feeling more competent and autonomous, ending up using AI slighlty less than in the other group.",
+    "category": "research",
+    "date": "2026-12-03"
+  },
+  {
     "title": "A Universal Approach for Robust, Efficient and Adaptable Sentence Segmentation",
     "url": "https://aclanthology.org/2024.emnlp-main.665.pdf",
     "linkText": "A paper",
