@@ -1,5 +1,13 @@
 [
   {
+    "title": "What does it take to find a feature manifold?",
+    "url": "https://simplex.pub/character-counts/",
+    "linkText": "A paper",
+    "description": "by Michuad et al. 2026, in which they study character counting manifolds in depth using SAE latents. They represent manifolds as residual stream activation centroids of the studied behaviours and then visualize those with PCA, finding interesting patterns.",
+    "category": "research",
+    "date": "2026-12-07"
+  },
+  {
     "title": "What happens when people stop using AI?",
     "url": "https://salt-nlp.github.io/ai-deactivation/",
     "linkText": "A paper",
