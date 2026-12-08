@@ -1,5 +1,13 @@
 [
   {
+    "title": "Neural Chameleons",
+    "url": "https://neuralchameleons.com/",
+    "linkText": "A paper",
+    "description": "by McGuinnes et al. 2026, in which they demonstrate that LLMs can learn to evade activation monitors, highlighting the need for more robust monitoring tools.",
+    "category": "research",
+    "date": "2026-12-08"
+  },
+  {
     "title": "What does it take to find a feature manifold?",
     "url": "https://simplex.pub/character-counts/",
     "linkText": "A paper",
