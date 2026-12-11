@@ -1,5 +1,13 @@
 [
   {
+    "title": "The anatomy of continual learning",
+    "url": "https://www.amplifypartners.com/blog-posts/the-anatomy-of-continual-learning",
+    "linkText": "A blog post",
+    "description": "by Amplify, in which the authors provide a few interesting insights into current methods and efforts to conquer continual learning.",
+    "category": "non-research",
+    "date": "2026-12-11"
+  },
+  {
     "title": "Neural Chameleons",
     "url": "https://neuralchameleons.com/",
     "linkText": "A paper",
