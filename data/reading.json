@@ -1,5 +1,13 @@
 [
   {
+    "title": "Conditional Memory via Scalable Lookup",
+    "url": "https://aclanthology.org/2026.acl-long.226.pdf",
+    "linkText": "A paper",
+    "description": "by Cheng et al. 2026, in which the authors propose the Deep Sparse Embedding (DSE) mechanism, that retreives N-gram embeddings merged with the early-layer representations. They show that this shifts models into later-stage representations earlier, which \"relievs early layers from the burden of rediscovering knowledge from scratch\".",
+    "category": "research",
+    "date": "2026-12-15"
+  },
+  {
     "title": "The anatomy of continual learning",
     "url": "https://www.amplifypartners.com/blog-posts/the-anatomy-of-continual-learning",
     "linkText": "A blog post",
