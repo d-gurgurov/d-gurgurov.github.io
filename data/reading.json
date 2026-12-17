@@ -1,5 +1,13 @@
 [
   {
+    "title": "Do we think in words?",
+    "url": "https://www.pnas.org/doi/10.1073/pnas.2520095123",
+    "linkText": "A paper",
+    "description": "by Kean et al. 2026, in which the authors argue that logical reasoning probably does not run on language. \"... language is a compression tool for sharing ideas\". Their claim mainly rests on the finding that the language network is not active during inductive and deductive logical reasoning.",
+    "category": "research",
+    "date": "2026-12-17"
+  },
+  {
     "title": "Conditional Memory via Scalable Lookup",
     "url": "https://aclanthology.org/2026.acl-long.226.pdf",
     "linkText": "A paper",
