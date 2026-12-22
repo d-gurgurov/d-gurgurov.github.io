@@ -1,5 +1,13 @@
 [
   {
+    "title": "LLMs trained on \"A is B\" fail to learn \"B is A\"",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/5178b2f2d7c44aa390c0777dc77b3f0c-Paper-Conference.pdf",
+    "linkText": "A paper",
+    "description": "by Berglund et al. 2024, in which the authors discover the reversal curse, where the models trained on \"[name] is [description]\" cannot automatically predict the reverse direction. They argue that it shows a basic failure of logical deduction in LLMs.",
+    "category": "research",
+    "date": "2026-12-22"
+  },
+  {
     "title": "Do we think in words?",
     "url": "https://www.pnas.org/doi/10.1073/pnas.2520095123",
     "linkText": "A paper",
