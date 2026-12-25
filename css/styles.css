@@ -1,7 +1,16 @@
 /* I - main styles */
 :root {
+    /* Accent colour for highlights, links, bars and widgets. Try: ink #4b4238 / 75, 66, 56   umber #7d5a3c / 125, 90, 60 */
+    --accent: #4b4238;
+    --accent-rgb: 75, 66, 56;
     --font-sans: 'Open Sans', sans-serif;
     --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
+
+/* Sliders and checkboxes use the accent colour instead of the browser's default blue. */
+input[type="range"],
+input[type="checkbox"] {
+    accent-color: var(--accent);
 }
 
 body {
@@ -195,7 +204,7 @@ nav a:hover {
 a.story-link {
     font-family: var(--font-sans);
     font-size: 0.85em;
-    color: #0066cc;
+    color: var(--accent);
     text-decoration: none;
     background: none;
     padding: 0;
@@ -204,7 +213,7 @@ a.story-link {
 a.story-link:hover {
     text-decoration: underline;
     background: none;
-    color: #0066cc;
+    color: var(--accent);
 }
 
 .story-pending {
@@ -244,6 +253,81 @@ a.story-link:hover {
 
 .now-key {
     color: #aaa;
+}
+
+/* Research page: graph of papers in the left rail */
+.paper-graph {
+    display: none;
+    font-family: var(--font-sans);
+}
+
+.paper-graph-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.paper-graph-edge {
+    stroke: #ccc;
+    stroke-width: 1.5;
+}
+
+.paper-graph-edge.is-pending {
+    stroke-dasharray: 3 3;
+}
+
+.paper-graph-node {
+    cursor: pointer;
+    outline: none;
+}
+
+.paper-graph-node circle {
+    fill: #fff;
+    stroke: #bbb;
+    stroke-width: 1.5;
+    transition: fill 0.2s ease, stroke 0.2s ease, transform 0.2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.paper-graph-node.is-pending circle {
+    stroke-dasharray: 2.5 2;
+}
+
+.paper-graph-node text {
+    font-size: 9px;
+    fill: #888;
+    pointer-events: none;
+    transition: fill 0.2s ease;
+}
+
+.paper-graph-node.is-current circle {
+    fill: var(--accent);
+    stroke: var(--accent);
+}
+
+.paper-graph-node.is-current text {
+    fill: #fff;
+}
+
+.paper-graph-node.is-shown circle,
+.paper-graph-node:hover circle,
+.paper-graph-node:focus-visible circle {
+    stroke: var(--accent);
+    transform: scale(1.45);
+}
+
+.paper-graph-label {
+    margin-top: 10px;
+    padding: 10px 12px;
+    min-height: 2.8em;
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: #555;
 }
 
 /* "On this page" menu (research page), built on the now-box styles */
@@ -353,6 +437,10 @@ a.story-link:hover {
 
     .now-box {
         margin: 0;
+    }
+
+    .paper-graph {
+        display: block;
     }
 
     .section-menu {
@@ -490,7 +578,7 @@ footer {
     font-size: 22px;
     font-weight: bold;
     cursor: pointer;
-    color: #007BFF;
+    color: var(--accent);
     display: inline-block; /* Keep it next to title */
     margin-left: auto; /* Move the button to the far right */
     margin-top: -30px; /* Pull the button up to align with the title */
@@ -538,7 +626,7 @@ footer {
 
 .search-box:focus {
     outline: none;
-    border-color: #007BFF;
+    border-color: var(--accent);
 }
 
 .search-box::placeholder {
@@ -580,13 +668,13 @@ footer {
 }
 
 .filter-btn:hover {
-    border-color: #007BFF;
-    color: #007BFF;
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .filter-btn.active {
-    background-color: #007BFF;
-    border-color: #007BFF;
+    background-color: var(--accent);
+    border-color: var(--accent);
     color: #fff;
 }
 
@@ -605,8 +693,8 @@ footer {
 }
 
 .random-btn:hover {
-    border-color: #007BFF;
-    color: #007BFF;
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .reading-entry.flash {
@@ -706,7 +794,7 @@ footer {
 }
 
 .streak-cell.filled {
-    background-color: #007BFF;
+    background-color: var(--accent);
 }
 
 .streak-cell.future {
@@ -752,7 +840,7 @@ footer {
     padding: 8px 16px;
     border: none;
     border-radius: 4px;
-    background: #007bff;
+    background: var(--accent);
     color: white;
     cursor: pointer;
     font-size: 14px;
@@ -760,11 +848,11 @@ footer {
 }
 
 .game-btn:hover {
-    background: #0056b3;
+    background: var(--accent);
 }
 
 .game-btn:disabled {
-    background: #6c757d;
+    background: #c9c1b6;
     cursor: not-allowed;
 }
 
@@ -888,7 +976,7 @@ footer {
 .sidenote-toggle {
     counter-increment: sidenote-counter;
     cursor: pointer;
-    color: #0066cc;
+    color: var(--accent);
 }
 
 .sidenote-toggle::before {
@@ -1062,7 +1150,7 @@ footer {
 }
 
 .benchmark-table a {
-    color: #0066cc;
+    color: var(--accent);
     text-decoration: none;
 }
 
@@ -1145,13 +1233,13 @@ footer {
 }
 
 .word-chip:hover {
-    border-color: #007BFF;
-    color: #007BFF;
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .word-chip.active {
-    background-color: #007BFF;
-    border-color: #007BFF;
+    background-color: var(--accent);
+    border-color: var(--accent);
     color: #fff;
 }
 
@@ -1160,7 +1248,7 @@ footer {
 }
 
 .concept-a {
-    fill: #007BFF;
+    fill: var(--accent);
 }
 
 .concept-b {
@@ -1191,7 +1279,7 @@ footer {
 
 .feature-meter-fill {
     height: 100%;
-    background-color: #007BFF;
+    background-color: var(--accent);
     width: 0%;
 }
 
@@ -1245,7 +1333,7 @@ footer {
 }
 
 .dim-track.dim-de .dim-fill {
-    background-color: #007BFF;
+    background-color: var(--accent);
 }
 
 .dim-track.dim-formal .dim-fill {
@@ -1300,7 +1388,7 @@ footer {
 }
 
 .point-a {
-    fill: #007BFF;
+    fill: var(--accent);
 }
 
 .point-b {
@@ -1358,8 +1446,8 @@ footer {
 }
 
 .projection-word.point-a {
-    background-color: rgba(0, 123, 255, 0.12);
-    color: #0059b3;
+    background-color: rgba(var(--accent-rgb), 0.12);
+    color: var(--accent);
 }
 
 .projection-word.point-b {
@@ -1379,7 +1467,7 @@ footer {
 }
 
 .word-svg-label.point-a {
-    fill: #007BFF;
+    fill: var(--accent);
 }
 
 .word-svg-label.point-b {
@@ -1423,7 +1511,7 @@ footer {
 }
 
 .separation-readout.good {
-    color: #1a8a4a;
+    color: var(--accent);
 }
 
 .separation-readout.bad {
@@ -1535,7 +1623,7 @@ footer {
 
 .adapt-landscape {
     fill: none;
-    stroke: #8fb8ea;
+    stroke: rgba(var(--accent-rgb), 0.35);
     stroke-width: 1.6;
 }
 
@@ -1595,7 +1683,7 @@ footer {
 }
 
 .adapt-vector-line {
-    stroke: #007BFF;
+    stroke: var(--accent);
     stroke-width: 2.2;
 }
 
@@ -1603,7 +1691,7 @@ footer {
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 700;
-    fill: #0059b3;
+    fill: var(--accent);
 }
 
 .adapt-modes {
@@ -1716,7 +1804,7 @@ footer {
 }
 
 .method-icon-strong {
-    stroke: #007BFF;
+    stroke: var(--accent);
     stroke-width: 2.5;
 }
 
@@ -1726,9 +1814,9 @@ footer {
 }
 
 .point-a-faint {
-    fill: #007BFF;
+    fill: var(--accent);
     fill-opacity: 0.25;
-    stroke: #007BFF;
+    stroke: var(--accent);
     stroke-width: 1;
 }
 
@@ -1864,7 +1952,7 @@ footer {
 }
 
 .circuit-node-active {
-    fill: #007BFF;
+    fill: var(--accent);
 }
 
 .circuit-node-dim {
@@ -1883,7 +1971,7 @@ footer {
 }
 
 .circuit-edge-active {
-    stroke: #007BFF;
+    stroke: var(--accent);
 }
 
 .circuit-edge-dim {
@@ -1923,7 +2011,7 @@ footer {
 }
 
 .logit-bar-top {
-    background-color: #007BFF;
+    background-color: var(--accent);
 }
 
 .logit-bar-label {
@@ -2009,7 +2097,7 @@ footer {
 }
 
 .sim-word-label-best {
-    fill: #007BFF;
+    fill: var(--accent);
     font-weight: 700;
 }
 
@@ -2045,7 +2133,7 @@ footer {
 }
 
 .manifold-point-ref {
-    fill: #007BFF;
+    fill: var(--accent);
 }
 
 .manifold-connector {
@@ -2067,8 +2155,8 @@ footer {
 }
 
 .transformer-box-active {
-    fill: #007BFF;
-    stroke: #007BFF;
+    fill: var(--accent);
+    stroke: var(--accent);
 }
 
 .transformer-box-label {
@@ -2091,7 +2179,7 @@ footer {
 }
 
 .transformer-stream-active {
-    stroke: #007BFF;
+    stroke: var(--accent);
 }
 
 .transformer-stream-label {
@@ -2106,7 +2194,7 @@ footer {
 }
 
 .transformer-readout a {
-    color: #0066cc;
+    color: var(--accent);
     background: none;
     padding: 0;
     font-weight: 600;
@@ -2219,7 +2307,7 @@ hr {
 
 sup a {
     text-decoration: none;
-    color: #0066cc;
+    color: var(--accent);
     font-size: 0.8em;
 }
 
@@ -2239,7 +2327,7 @@ sup a:hover {
 
 /* Compositional gated steering widget (story timeline) */
 .gates-key-lang {
-    color: #007BFF;
+    color: var(--accent);
     font-weight: 600;
 }
 

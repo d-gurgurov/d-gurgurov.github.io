@@ -1,3 +1,6 @@
+// Accent colour, defined once in css/styles.css (--accent).
+const ACCENT = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#4b4238';
+
 fetch('data/reading.json')
     .then(response => response.json())
     .then(data => {
@@ -220,6 +223,88 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     });
 }
 
+// Research page: a small graph of the papers in order. Hover a node to see its title, click to jump.
+document.querySelectorAll('.paper-graph').forEach((graph) => {
+    const svg = graph.querySelector('.paper-graph-svg');
+    const label = graph.querySelector('.paper-graph-label');
+    const items = Array.from(document.querySelectorAll('.story-timeline > li'));
+    if (!svg || !label || !items.length) return;
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const make = (tag, attrs) => {
+        const e = document.createElementNS(NS, tag);
+        Object.keys(attrs).forEach((k) => e.setAttribute(k, attrs[k]));
+        return e;
+    };
+
+    // Vertical chain with uneven gaps and a slight sideways drift, so it reads as a path, not a ruler.
+    const GAPS = [26, 17, 32, 20, 36, 18, 29, 23];
+    const DRIFT = [0, -34, 20, -16, 30, -26, 14, -10];
+    let y = 14;
+    const papers = items.map((li, i) => {
+        if (i > 0) y += GAPS[(i - 1) % GAPS.length];
+        return {
+            id: li.id,
+            num: li.querySelector('.story-num') ? li.querySelector('.story-num').textContent.trim() : String(i),
+            title: li.querySelector('h3') ? li.querySelector('h3').textContent.trim() : '',
+            pending: !!li.querySelector('.story-pending'),
+            x: 120 + DRIFT[i % DRIFT.length],
+            y
+        };
+    });
+    svg.setAttribute('viewBox', `0 0 240 ${y + 14}`);
+
+    for (let i = 1; i < papers.length; i++) {
+        svg.appendChild(make('line', {
+            x1: papers[i - 1].x, y1: papers[i - 1].y, x2: papers[i].x, y2: papers[i].y,
+            class: 'paper-graph-edge' + (papers[i].pending ? ' is-pending' : '')
+        }));
+    }
+
+    let current = 0;
+    const nodes = papers.map((paper, i) => {
+        const link = make('a', { href: '#' + paper.id, class: 'paper-graph-node' + (paper.pending ? ' is-pending' : ''), 'aria-label': paper.title });
+        link.appendChild(make('circle', { cx: paper.x, cy: paper.y, r: 9 }));
+        const text = make('text', { x: paper.x, y: paper.y + 3.2, 'text-anchor': 'middle' });
+        text.textContent = paper.num;
+        link.appendChild(text);
+        link.addEventListener('mouseenter', () => show(i));
+        link.addEventListener('focus', () => show(i));
+        link.addEventListener('mouseleave', () => show(current));
+        link.addEventListener('blur', () => show(current));
+        svg.appendChild(link);
+        return link;
+    });
+
+    function show(i) {
+        label.innerHTML = '';
+        const key = document.createElement('span');
+        key.className = 'now-key';
+        key.textContent = papers[i].num;
+        label.append(key, ' ' + papers[i].title);
+        nodes.forEach((n, j) => n.classList.toggle('is-shown', j === i));
+    }
+
+    // Highlight the paper currently being read.
+    function updateCurrent() {
+        let idx = 0;
+        items.forEach((li, i) => { if (li.getBoundingClientRect().top < window.innerHeight * 0.4) idx = i; });
+        if (idx === current && label.childNodes.length) return;
+        current = idx;
+        nodes.forEach((n, j) => n.classList.toggle('is-current', j === current));
+        if (!graph.querySelector('.paper-graph-node:hover, .paper-graph-node:focus')) show(current);
+    }
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { ticking = false; updateCurrent(); });
+    }, { passive: true });
+    nodes[0].classList.add('is-current');
+    show(0);
+    updateCurrent();
+});
+
 document.querySelectorAll('.snapshots-gallery').forEach((gallery) => {
     const empty = gallery.nextElementSibling;
     if (empty && empty.classList.contains('snapshots-empty')) {
@@ -409,7 +494,7 @@ function initLangNeuronsWidget(widget) {
             LANGS.forEach((code) => {
                 const isOff = stage.deactivated.includes(code);
                 columns[code].dots.forEach((dot) => {
-                    dot.setAttribute('fill', isOff ? '#ccc' : '#007BFF');
+                    dot.setAttribute('fill', isOff ? '#ccc' : ACCENT);
                     dot.setAttribute('fill-opacity', isOff ? '0.45' : '0.9');
                     dot.setAttribute('stroke', 'none');
                 });
@@ -570,7 +655,7 @@ function initMethodWidget(widget) {
     overlays.diffmean.appendChild(poppable(dmLine));
     const dmOrangeCentroidDot = el('circle', { cx: orangeCentroid.x, cy: orangeCentroid.y, r: 6, fill: '#e07856', stroke: '#fefcf8', 'stroke-width': 1.5 });
     overlays.diffmean.appendChild(poppable(dmOrangeCentroidDot));
-    const dmBlueCentroidDot = el('circle', { cx: blueCentroid.x, cy: blueCentroid.y, r: 6, fill: '#007BFF', stroke: '#fefcf8', 'stroke-width': 1.5 });
+    const dmBlueCentroidDot = el('circle', { cx: blueCentroid.x, cy: blueCentroid.y, r: 6, fill: ACCENT, stroke: '#fefcf8', 'stroke-width': 1.5 });
     overlays.diffmean.appendChild(poppable(dmBlueCentroidDot));
     const dmDeltaLabel = text({ x: 0, y: 0, class: 'method-label', 'text-anchor': 'middle' }, 'Δ');
     overlays.diffmean.appendChild(poppable(dmDeltaLabel, 300));
@@ -584,7 +669,7 @@ function initMethodWidget(widget) {
         stroke: '#333', 'stroke-width': 1.8, 'stroke-dasharray': '4 3', 'marker-end': 'url(#method-arrow)'
     });
     overlays.diffmean.appendChild(poppable(dmShiftedLine, 550));
-    const dmShiftedDot = el('circle', { cx: dmTestPoint.x, cy: dmTestPoint.y, r: 5, fill: '#007BFF', stroke: '#fefcf8', 'stroke-width': 1.5 });
+    const dmShiftedDot = el('circle', { cx: dmTestPoint.x, cy: dmTestPoint.y, r: 5, fill: ACCENT, stroke: '#fefcf8', 'stroke-width': 1.5 });
     overlays.diffmean.appendChild(poppable(dmShiftedDot, 650));
     const dmShiftedLabel = text({ x: dmTestPoint.x + 9, y: dmTestPoint.y + 4, class: 'method-label' }, 'x + αΔ');
     overlays.diffmean.appendChild(poppable(dmShiftedLabel, 700));
@@ -668,11 +753,11 @@ function initMethodWidget(widget) {
         const strong = i === 2 || i === 5;
         overlays.neurons.appendChild(drawable(el('line', {
             x1: x, y1: 35, x2: x, y2: 175,
-            stroke: strong ? '#007BFF' : '#ddd', 'stroke-width': strong ? 2.5 : 1.3
+            stroke: strong ? ACCENT : '#ddd', 'stroke-width': strong ? 2.5 : 1.3
         })));
     });
-    overlays.neurons.appendChild(poppable(el('circle', { cx: neuronXs[2], cy: 95, r: 5, fill: '#007BFF' }), 450));
-    overlays.neurons.appendChild(poppable(el('circle', { cx: neuronXs[5], cy: 130, r: 5, fill: '#007BFF' }), 500));
+    overlays.neurons.appendChild(poppable(el('circle', { cx: neuronXs[2], cy: 95, r: 5, fill: ACCENT }), 450));
+    overlays.neurons.appendChild(poppable(el('circle', { cx: neuronXs[5], cy: 130, r: 5, fill: ACCENT }), 500));
     overlays.neurons.appendChild(text({ x: neuronXs[2], y: 191, class: 'axis-ref-label', 'text-anchor': 'middle' }, 'neuron 512'));
     overlays.neurons.appendChild(text({ x: neuronXs[5], y: 191, class: 'axis-ref-label', 'text-anchor': 'middle' }, 'neuron 1893'));
 
@@ -686,7 +771,7 @@ function initMethodWidget(widget) {
     overlays.pca.appendChild(drawable(el('ellipse', {
         cx: blueCentroid.x, cy: blueCentroid.y, rx: 50, ry: 30,
         transform: `rotate(${pcaAngle * 180 / Math.PI} ${blueCentroid.x} ${blueCentroid.y})`,
-        fill: 'none', stroke: '#007BFF', 'stroke-width': 1.3, 'stroke-dasharray': '4 3'
+        fill: 'none', stroke: ACCENT, 'stroke-width': 1.3, 'stroke-dasharray': '4 3'
     })));
     overlays.pca.appendChild(drawable(el('line', {
         x1: blueCentroid.x - dirMajor.x * 50, y1: blueCentroid.y - dirMajor.y * 50,
@@ -712,7 +797,7 @@ function initMethodWidget(widget) {
         x1: hPoint.x, y1: hPoint.y, x2: projPoint.x, y2: projPoint.y,
         stroke: '#999', 'stroke-width': 1.3, 'stroke-dasharray': '3 2'
     })));
-    overlays.pca.appendChild(poppable(el('circle', { cx: projPoint.x, cy: projPoint.y, r: 4, fill: '#007BFF' }), 300));
+    overlays.pca.appendChild(poppable(el('circle', { cx: projPoint.x, cy: projPoint.y, r: 4, fill: ACCENT }), 300));
     overlays.pca.appendChild(poppable(text({ x: projPoint.x - 8, y: projPoint.y - 8, class: 'method-label', 'text-anchor': 'end' }, 'u'), 400));
 
     // Steering: h moves further along that same in-subspace direction, scaled by alpha, to land on delta.
@@ -726,11 +811,11 @@ function initMethodWidget(widget) {
 
     // LDA: within-class spread shown explicitly, direction adjusted for it.
     overlays.lda.appendChild(drawable(el('ellipse', { cx: orangeCentroid.x, cy: orangeCentroid.y, rx: 36, ry: 24, fill: 'none', stroke: '#e07856', 'stroke-width': 1.3, 'stroke-dasharray': '3 2' })));
-    overlays.lda.appendChild(drawable(el('ellipse', { cx: blueCentroid.x, cy: blueCentroid.y, rx: 36, ry: 24, fill: 'none', stroke: '#007BFF', 'stroke-width': 1.3, 'stroke-dasharray': '3 2' })));
+    overlays.lda.appendChild(drawable(el('ellipse', { cx: blueCentroid.x, cy: blueCentroid.y, rx: 36, ry: 24, fill: 'none', stroke: ACCENT, 'stroke-width': 1.3, 'stroke-dasharray': '3 2' })));
     overlays.lda.appendChild(text({ x: orangeCentroid.x, y: orangeCentroid.y - 36, class: 'axis-ref-label', 'text-anchor': 'middle' }, 'within-class spread'));
     overlays.lda.appendChild(poppable(el('line', {
         x1: orangeCentroid.x, y1: orangeCentroid.y, x2: blueCentroid.x, y2: blueCentroid.y,
-        stroke: '#0059b3', 'stroke-width': 2.2, 'marker-end': 'url(#method-arrow)'
+        stroke: ACCENT, 'stroke-width': 2.2, 'marker-end': 'url(#method-arrow)'
     }), 400));
     const ldaMid = { x: (orangeCentroid.x + blueCentroid.x) / 2, y: (orangeCentroid.y + blueCentroid.y) / 2 };
     const ldaDx = blueCentroid.x - orangeCentroid.x;
@@ -970,7 +1055,7 @@ function initScriptWidget(widget) {
             gridLayer.appendChild(el('rect', {
                 x: startX + c * (cellW + gapX), y: startY + r * (cellH + gapY),
                 width: cellW, height: cellH, rx: 3, class: 'script-head-cell',
-                fill: isGate ? '#007BFF' : '#eee', 'fill-opacity': isGate ? '0.95' : '1'
+                fill: isGate ? ACCENT : '#eee', 'fill-opacity': isGate ? '0.95' : '1'
             }));
         }
     }
@@ -1053,7 +1138,7 @@ function initComposeWidget(widget) {
 
     // Injected early -> mid -> late, matching the depth order used in the paper's composition experiment.
     const ATTRS = {
-        language: { x: 100, color: '#007BFF', layer: 6, name: 'language' },
+        language: { x: 100, color: ACCENT, layer: 6, name: 'language' },
         jailbreak: { x: 220, color: '#e07856', layer: 16, name: 'jailbreak' },
         conciseness: { x: 340, color: '#1a8a4a', layer: 24, name: 'conciseness' }
     };
@@ -1185,7 +1270,7 @@ function initGatesWidget(widget) {
     const ANCHOR = 0.45;
 
     const LANES = {
-        lang: { zero: 54, color: '#007BFF', label: 'α de' },
+        lang: { zero: 54, color: ACCENT, label: 'α de' },
         cot: { zero: 144, color: '#e07856', label: 'α CoT' }
     };
 
@@ -1373,10 +1458,14 @@ function initGatesWidget(widget) {
 
     renderMode();
 
-    // Step through the generated tokens until the reader takes over, so the gates visibly react to context.
-    autoplay = setInterval(() => {
-        selectToken((tokenIndex + 1) % MODES[mode].tokens.length);
-    }, 1100);
+    // Step through the generated tokens only while the reader's mouse is over the widget.
+    widget.addEventListener('mouseenter', () => {
+        if (autoplay) return;
+        autoplay = setInterval(() => {
+            selectToken((tokenIndex + 1) % MODES[mode].tokens.length);
+        }, 1100);
+    });
+    widget.addEventListener('mouseleave', stopAutoplay);
 }
 
 document.querySelectorAll('.subnet-widget').forEach(initSubnetWidget);
@@ -1549,7 +1638,7 @@ function initSubnetWidget(widget) {
         });
 
         sparseEdges.forEach((edge) => {
-            edge.setAttribute('stroke', trainedSparse ? '#007BFF' : '#ccc');
+            edge.setAttribute('stroke', trainedSparse ? ACCENT : '#ccc');
             edge.setAttribute('stroke-width', trainedSparse ? '1.6' : '1');
             edge.setAttribute('stroke-opacity', trainedSparse ? '0.85' : '0.5');
         });
@@ -1562,8 +1651,8 @@ function initSubnetWidget(widget) {
         neuronNodes.forEach((node, i) => {
             const isLang = LANG_NEURON_IDX.includes(i);
             if (isLang) {
-                node.setAttribute('fill', trainedSparse ? '#007BFF' : '#ddd');
-                node.setAttribute('stroke', '#007BFF');
+                node.setAttribute('fill', trainedSparse ? ACCENT : '#ddd');
+                node.setAttribute('stroke', ACCENT);
                 node.setAttribute('stroke-width', '1.6');
                 node.setAttribute('fill-opacity', '1');
             } else {
