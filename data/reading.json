@@ -1,5 +1,13 @@
 [
   {
+    "title": "Training large language models on narrow tasks can lead to broad misalignment",
+    "url": "https://www.nature.com/articles/s41586-025-09937-5",
+    "linkText": "A paper",
+    "description": "by Betley et al. 2026, in which the authors analyze a finding on how fine-tuning models to write insecure code can lead to these models to behave in concerning ways in other unrelated tasks, where they start providing malicious advice, decepting the users, etc. They term this emergent misalignment.",
+    "category": "research",
+    "date": "2026-12-25"
+  },
+  {
     "title": "LLMs trained on \"A is B\" fail to learn \"B is A\"",
     "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/5178b2f2d7c44aa390c0777dc77b3f0c-Paper-Conference.pdf",
     "linkText": "A paper",
